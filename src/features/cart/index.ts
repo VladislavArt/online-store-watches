@@ -1,3 +1,5 @@
+export { cartStore } from './model/cart.store'
+export type { TCartProduct } from './model/cart.store'
 export { AddToCartButton } from './ui/AddToCartButton'
 export { Cart } from './ui/Cart'
 export { CartOpen } from './ui/CartOpen'

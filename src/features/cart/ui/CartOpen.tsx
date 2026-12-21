@@ -1,8 +1,8 @@
 'use client'
 
+import { cartStore } from '@/features/cart'
 import { useEffect } from 'react'
 import { useStore } from 'zustand'
-import { cartStore } from '../model/cart.store'
 import { CartFooter } from './CartFooter'
 import { CartHeader } from './CartHeader'
 import { CartItem } from './CartItem'

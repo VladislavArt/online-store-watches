@@ -1,42 +1,44 @@
+import { API_BASE_URL } from '@/shared/api/base'
 import {
-	ProductSchema,
-	type ProductQueryParams,
-	type TProduct
+  ProductSchema,
+  type ProductQueryParams,
+  type TProduct
 } from '@/shared/types/product.types'
 
 export async function fetchProducts(
-	params: ProductQueryParams,
-	signal?: AbortSignal
+  params: ProductQueryParams,
+  signal?: AbortSignal
 ): Promise<TProduct[]> {
-	const BASE_URL = 'http://localhost:4000'
-	const query = new URLSearchParams()
+  const query = new URLSearchParams()
 
-	Object.entries(params).forEach(([key, value]) => {
-		if (value === undefined || value === null) return
+  Object.entries(params).forEach(([key, value]) => {
+    if (value === undefined || value === null) return
 
-		if (Array.isArray(value)) {
-			value.forEach(id => query.append(key, String(id)))
-		} else {
-			query.append(key, String(value))
-		}
-	})
+    if (Array.isArray(value)) {
+      value.forEach(id => query.append(key, String(id)))
+    } else {
+      query.append(key, String(value))
+    }
+  })
 
-	try {
-		const response = await fetch(`${BASE_URL}/products?${query.toString()}`, {
-			signal
-		})
-		const result = await response.json()
-		return ProductSchema.array().parse(result)
-	} catch (error) {
+  try {
+    const response = await fetch(
+      `${API_BASE_URL}/products?${query.toString()}`,
+      {
+        signal
+      }
+    )
+    const result = await response.json()
+    return ProductSchema.array().parse(result)
+  } catch (error) {
+    if (error instanceof Error && error.name === 'AbortError') {
+      return []
+    }
 
-		if (error instanceof Error && error.name === 'AbortError') {
-			return []
-		}
+    if (typeof window === 'undefined') {
+      return []
+    }
 
-		if (typeof window === 'undefined') {
-			return []
-		}
-		
-		throw error
-	}
+    throw error
+  }
 }

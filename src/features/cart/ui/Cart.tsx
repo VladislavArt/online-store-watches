@@ -1,8 +1,8 @@
 'use client'
 
+import { cartStore } from '@/features/cart'
 import Image from 'next/image'
 import { useStore } from 'zustand'
-import { cartStore } from '../model/cart.store'
 
 export function Cart() {
   const setIsOpen = useStore(cartStore, state => state.setIsOpen)

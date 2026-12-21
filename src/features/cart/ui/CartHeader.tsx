@@ -1,5 +1,5 @@
+import { cartStore } from '@/features/cart'
 import { useStore } from 'zustand'
-import { cartStore } from '../model/cart.store'
 
 export function CartHeader() {
   const setIsOpen = useStore(cartStore, state => state.setIsOpen)

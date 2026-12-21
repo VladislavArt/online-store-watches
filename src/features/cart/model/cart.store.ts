@@ -4,7 +4,7 @@ import { immer } from 'zustand/middleware/immer'
 import { createStore } from 'zustand/vanilla'
 import { updateCartMetrics } from '../lib/updateCartMetrics'
 
-type TCartProduct = TProduct & { quantity: number }
+export type TCartProduct = TProduct & { quantity: number }
 
 type CartStoreState = {
   isOpen: boolean
@@ -16,6 +16,7 @@ type CartStoreState = {
   setIncreaseItem: (item: TCartProduct) => void
   setDecreaseItem: (item: TCartProduct) => void
   setDeleteItem: (item: TCartProduct) => void
+  clearCart: () => void
 }
 
 type CartStore = CartStoreState
@@ -73,6 +74,12 @@ export const cartStore = createStore<CartStore>()(
 
           if (index !== -1) state.items.splice(index, 1)
 
+          updateCartMetrics(state)
+        })
+      },
+      clearCart: () => {
+        set(state => {
+          state.items = []
           updateCartMetrics(state)
         })
       }

@@ -1,8 +1,8 @@
 'use client'
 
+import { cartStore } from '@/features/cart'
 import Link from 'next/link'
 import { useStore } from 'zustand'
-import { cartStore } from '../model/cart.store'
 
 export function CartFooter() {
   const totalCount = useStore(cartStore, state => state.totalCount)

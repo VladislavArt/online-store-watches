@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 
 export const metadata: Metadata = {
-  title: 'Политика конфиденциальности | WATCH-SHOP',
+  title: 'Политика конфиденциальности | WWWATCHER',
   description:
     'Условия обработки персональных данных и правила использования сервиса WATCH-SHOP'
 }

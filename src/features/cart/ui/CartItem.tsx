@@ -1,9 +1,9 @@
 'use client'
 
+import { cartStore } from '@/features/cart'
 import type { TProduct } from '@/shared/types/product.types'
 import Image from 'next/image'
 import { useStore } from 'zustand'
-import { cartStore } from '../model/cart.store'
 
 interface Props {
   item: TProduct & { quantity: number }

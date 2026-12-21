@@ -19,7 +19,7 @@ const poppins = Poppins({
 })
 
 export const metadata: Metadata = {
-  title: 'WATCH-SHOP',
+  title: 'WWWATCHER',
   description: 'An e-commerce platform built with Next.js and TypeScript'
 }
 
