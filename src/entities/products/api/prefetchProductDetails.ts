@@ -1,4 +1,4 @@
-import { fetchProductById } from '@/entities/products/api/fetchProductById'
+import { fetchProductById } from '@/entities/products'
 import type { TProductId } from '@/shared/types/product.types'
 import { noop, QueryClient } from '@tanstack/react-query'
 

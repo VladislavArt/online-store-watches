@@ -32,7 +32,7 @@ async function postOrder(payload: CreateOrderPayload) {
     throw new Error(`Ошибка сервера при оформлении заказа: ${response.status}`)
   }
 
-  const result = await response.json()
+  const result: unknown = await response.json()
   return OrderResponseSchema.parse(result)
 }
 
