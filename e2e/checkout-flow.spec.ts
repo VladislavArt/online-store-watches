@@ -20,22 +20,24 @@ test.describe('Сквозной сценарий покупки часов (E2E)
 
     await page.goto('/order')
 
-    await page.getByPlaceholder('Иван Иванов').fill('Дмитрий Соколов')
-    await page.getByPlaceholder('+7 999 123-45-67').fill('+7 999 888-77-66')
-    await page.getByPlaceholder('ivan@example.com').fill('dmitry@example.com')
-    await page.getByPlaceholder('Москва').fill('Краснодар')
+    await page.getByPlaceholder('Mike Ohearn').fill('Mike Ohearn')
+    await page.getByPlaceholder('+1 (555) 123-4567').fill('+1 (555) 987-6543')
+    await page.getByPlaceholder('mike@example.com').fill('mike@example.com')
+    await page.getByPlaceholder('California').fill('California')
     await page
-      .getByPlaceholder('ул. Тверская, д. 1, кв. 10')
-      .fill('ул. Красная, д. 15')
+      .getByPlaceholder('123 Madison Ave, Apt 4B')
+      .fill('742 Evergreen Terrace')
 
     const submitButton = page.getByRole('button', {
-      name: /подтвердить заказ/i
+      name: /confirm order/i
     })
     await expect(submitButton).toBeEnabled()
     await submitButton.click()
 
-    await expect(page.getByText(/заказ #\d+ успешно оформлен/i)).toBeVisible({
-      timeout: 10000
-    })
+    await expect(page.getByText(/order #\d+ placed successfully/i)).toBeVisible(
+      {
+        timeout: 10000
+      }
+    )
   })
 })

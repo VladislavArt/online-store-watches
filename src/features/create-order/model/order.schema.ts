@@ -4,24 +4,24 @@ export const orderSchema = z.object({
   fullName: z
     .string()
     .trim()
-    .min(2, 'Введите имя и фамилию (минимум 2 символа)'),
+    .min(2, 'Enter your full name (minimum 2 characters)'),
   phone: z
     .string()
     .trim()
     .regex(
-      /^(\+7|8)[\s-]?\(?\d{3}\)?[\s-]?\d{3}[\s-]?\d{2}[\s-]?\d{2}$/,
-      'Введите корректный номер (например, +7 999 123-45-67)'
+      /^\+?[1-9][\d\s()-]{6,18}\d$/,
+      'Enter a valid phone number (e.g., +1 (555) 123-4567)'
     ),
-  email: z.string().trim().email('Введите корректный адрес электронной почты'),
-  city: z.string().trim().min(2, 'Укажите город доставки'),
+  email: z.string().trim().email('Enter a valid email address'),
+  city: z.string().trim().min(2, 'Enter your delivery city'),
   address: z
     .string()
     .trim()
-    .min(5, 'Укажите улицу, дом и квартиру (минимум 5 символов)'),
+    .min(5, 'Enter street, building, and apartment (minimum 5 characters)'),
   paymentMethod: z.enum(['card', 'cash'], {
-    message: 'Выберите способ оплаты'
+    message: 'Select a payment method'
   }),
-  comment: z.string().trim().max(300, 'Максимум 300 символов').optional()
+  comment: z.string().trim().max(300, 'Maximum 300 characters').optional()
 })
 
 export type OrderFormValues = z.infer<typeof orderSchema>

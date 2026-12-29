@@ -75,16 +75,16 @@ export function OrderForm({ onSuccess }: OrderFormProps) {
     >
       <div className="space-y-4">
         <h2 className="text-lg font-semibold text-primary border-b border-secondary/20 pb-3">
-          Контактные данные
+          Contact Information
         </h2>
 
         <div>
           <label className="block text-xs font-medium text-primary mb-1.5">
-            Имя и фамилия *
+            Full Name *
           </label>
           <input
             type="text"
-            placeholder="Иван Иванов"
+            placeholder="Mike Ohearn"
             className={inputClass}
             {...register('fullName')}
           />
@@ -98,11 +98,11 @@ export function OrderForm({ onSuccess }: OrderFormProps) {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label className="block text-xs font-medium text-primary mb-1.5">
-              Телефон *
+              Phone *
             </label>
             <input
               type="tel"
-              placeholder="+7 999 123-45-67"
+              placeholder="+1 (555) 123-4567"
               className={inputClass}
               {...register('phone')}
             />
@@ -119,7 +119,7 @@ export function OrderForm({ onSuccess }: OrderFormProps) {
             </label>
             <input
               type="email"
-              placeholder="ivan@example.com"
+              placeholder="mike@example.com"
               className={inputClass}
               {...register('email')}
             />
@@ -134,17 +134,17 @@ export function OrderForm({ onSuccess }: OrderFormProps) {
 
       <div className="space-y-4">
         <h2 className="text-lg font-semibold text-primary border-b border-secondary/20 pb-3">
-          Доставка и оплата
+          Shipping & Payment
         </h2>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label className="block text-xs font-medium text-primary mb-1.5">
-              Город *
+              City *
             </label>
             <input
               type="text"
-              placeholder="Москва"
+              placeholder="California"
               className={inputClass}
               {...register('city')}
             />
@@ -155,14 +155,14 @@ export function OrderForm({ onSuccess }: OrderFormProps) {
 
           <div>
             <label className="block text-xs font-medium text-primary mb-1.5">
-              Способ оплаты *
+              Payment Method *
             </label>
             <select
               className={inputClass}
               {...register('paymentMethod')}
             >
-              <option value="card">Картой онлайн или курьеру</option>
-              <option value="cash">Наличными при получении</option>
+              <option value="card">Card online or upon delivery</option>
+              <option value="cash">Cash on delivery</option>
             </select>
             {errors.paymentMethod && (
               <p className="mt-1 text-xs text-red-500">
@@ -174,11 +174,11 @@ export function OrderForm({ onSuccess }: OrderFormProps) {
 
         <div>
           <label className="block text-xs font-medium text-primary mb-1.5">
-            Адрес доставки *
+            Shipping Address *
           </label>
           <input
             type="text"
-            placeholder="ул. Тверская, д. 1, кв. 10"
+            placeholder="123 Madison Ave, Apt 4B"
             className={inputClass}
             {...register('address')}
           />
@@ -191,11 +191,11 @@ export function OrderForm({ onSuccess }: OrderFormProps) {
 
         <div>
           <label className="block text-xs font-medium text-primary mb-1.5">
-            Комментарий к заказу
+            Order Comment
           </label>
           <textarea
             rows={3}
-            placeholder="Пожелания по времени доставки..."
+            placeholder="Delivery time preferences or instructions..."
             className={inputClass}
             {...register('comment')}
           />
@@ -218,7 +218,7 @@ export function OrderForm({ onSuccess }: OrderFormProps) {
         disabled={isPending || items.length === 0}
         className="w-full rounded-lg bg-accent px-6 py-3.5 text-sm font-medium text-surface hover:bg-accent/90 disabled:opacity-50 disabled:cursor-not-allowed transition-all cursor-pointer"
       >
-        {isPending ? 'Оформляем заказ...' : 'Подтвердить заказ'}
+        {isPending ? 'Placing order...' : 'Confirm Order'}
       </button>
     </form>
   )

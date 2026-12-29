@@ -15,19 +15,17 @@ export function CartFooter() {
     <footer className="border-t border-secondary/30 bg-primary px-5 py-5 sm:px-6 space-y-4">
       <div className="space-y-1.5">
         <div className="flex items-center justify-between text-xs text-secondary">
-          <span>Товары ({totalCount} шт.)</span>
-          <span className="text-surface/90 font-medium">
-            Бесплатная доставка
-          </span>
+          <span>Items ({totalCount})</span>
+          <span className="text-surface/90 font-medium">Free shipping</span>
         </div>
 
         <div className="flex items-baseline justify-between pt-1">
-          <span className="text-sm font-medium text-surface">Итого</span>
+          <span className="text-sm font-medium text-surface">Total</span>
           <span className="text-lg font-bold text-surface font-mono whitespace-nowrap">
-            {`${totalAmount.toLocaleString('ru-RU', {
+            {`$${totalAmount.toLocaleString('en-US', {
               minimumFractionDigits: 2,
               maximumFractionDigits: 2
-            })} ₽`}
+            })}`}
           </span>
         </div>
       </div>
@@ -37,19 +35,19 @@ export function CartFooter() {
         onClick={toggleCart}
         className="flex items-center justify-center w-full rounded-lg bg-accent px-4 py-3 text-sm font-medium text-surface hover:bg-accent/90 active:scale-[0.99] transition-all shadow-md"
       >
-        Перейти к оформлению
+        Proceed to Checkout
       </Link>
 
       <p className="text-[11px] leading-relaxed text-center text-secondary/70">
-        Нажимая на кнопку, вы соглашаетесь с{' '}
+        By clicking the button, you agree to our{' '}
         <Link
           href="/privacy"
           onClick={toggleCart}
           className="underline hover:text-accent transition-colors"
         >
-          политикой конфиденциальности
+          Privacy Policy
         </Link>{' '}
-        и условиями оферты
+        and Terms of Service
       </p>
     </footer>
   )

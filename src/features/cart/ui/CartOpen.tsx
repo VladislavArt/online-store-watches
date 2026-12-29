@@ -30,7 +30,7 @@ export function CartOpen() {
 
   return (
     <aside
-      aria-label="Корзина покупок"
+      aria-label="Shopping cart"
       className="fixed inset-y-0 right-0 z-50 flex flex-col items-stretch w-full max-w-md bg-primary border-l border-secondary/70 shadow-2xl"
     >
       <div className="flex items-center justify-between border-b border-secondary/70 px-5 py-5 sm:px-6">
@@ -42,10 +42,10 @@ export function CartOpen() {
           <div className="h-full flex flex-col items-center justify-center text-center p-6 select-none">
             <span className="text-4xl mb-3 opacity-60">🛒</span>
             <p className="text-sm text-surface font-medium">
-              Ваша корзина пуста
+              Your cart is empty
             </p>
             <p className="text-xs text-secondary/60 mt-1">
-              Добавьте часы из каталога
+              Add watches from the catalog
             </p>
           </div>
         ) : (

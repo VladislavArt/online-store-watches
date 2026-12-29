@@ -2,13 +2,13 @@ import { describe, expect, it } from 'vitest'
 import { orderSchema } from './order.schema'
 
 const validOrderData = {
-  fullName: 'Иван Иванов',
-  phone: '+7 999 123-45-67',
-  email: 'ivan@example.com',
-  city: 'Москва',
-  address: 'ул. Тверская, д. 1, кв. 10',
+  fullName: 'Mike Ohearn',
+  phone: '+1 (555) 123-4567',
+  email: 'mike@example.com',
+  city: 'California',
+  address: '123 Madison Ave, Apt 4B',
   paymentMethod: 'card' as const,
-  comment: 'Позвонить за час'
+  comment: 'Call an hour before delivery'
 }
 
 describe('orderSchema (Валидация формы заказа)', () => {

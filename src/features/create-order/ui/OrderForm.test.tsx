@@ -37,7 +37,7 @@ describe('OrderForm (Форма оформления заказа)', () => {
     render(<OrderForm onSuccess={handleSuccess} />)
 
     const submitButton = screen.getByRole('button', {
-      name: /подтвердить заказ/i
+      name: /confirm order/i
     })
 
     expect(submitButton).toBeDisabled()
@@ -51,7 +51,7 @@ describe('OrderForm (Форма оформления заказа)', () => {
     render(<OrderForm onSuccess={vi.fn()} />)
 
     const submitButton = screen.getByRole('button', {
-      name: /подтвердить заказ/i
+      name: /confirm order/i
     })
     expect(submitButton).toBeEnabled()
 
@@ -59,15 +59,15 @@ describe('OrderForm (Форма оформления заказа)', () => {
 
     expect(mutateMock).not.toHaveBeenCalled()
     expect(
-      await screen.findByText(/введите корректный адрес электронной почты/i)
+      await screen.findByText(/enter a valid email address/i)
     ).toBeInTheDocument()
     expect(
-      screen.getByText(/введите имя и фамилию \(минимум 2 символа\)/i)
+      screen.getByText(/enter your full name \(minimum 2 characters\)/i)
     ).toBeInTheDocument()
-    expect(screen.getByText(/введите корректный номер/i)).toBeInTheDocument()
-    expect(screen.getByText(/укажите город доставки/i)).toBeInTheDocument()
+    expect(screen.getByText(/enter a valid phone number/i)).toBeInTheDocument()
+    expect(screen.getByText(/enter your delivery city/i)).toBeInTheDocument()
     expect(
-      screen.getByText(/укажите улицу, дом и квартиру/i)
+      screen.getByText(/enter street, building, and apartment/i)
     ).toBeInTheDocument()
   })
 
@@ -86,25 +86,22 @@ describe('OrderForm (Форма оформления заказа)', () => {
 
     render(<OrderForm onSuccess={handleSuccess} />)
 
+    await user.type(screen.getByPlaceholderText('Mike Ohearn'), 'Mike Ohearn')
     await user.type(
-      screen.getByPlaceholderText('Иван Иванов'),
-      'Алексей Смирнов'
+      screen.getByPlaceholderText('+1 (555) 123-4567'),
+      '+1 (555) 987-6543'
     )
     await user.type(
-      screen.getByPlaceholderText('+7 999 123-45-67'),
-      '+7 999 555-44-33'
+      screen.getByPlaceholderText('mike@example.com'),
+      'mike@example.com'
     )
+    await user.type(screen.getByPlaceholderText('California'), 'California')
     await user.type(
-      screen.getByPlaceholderText('ivan@example.com'),
-      'alex@example.com'
-    )
-    await user.type(screen.getByPlaceholderText('Москва'), 'Санкт-Петербург')
-    await user.type(
-      screen.getByPlaceholderText('ул. Тверская, д. 1, кв. 10'),
-      'Невский проспект, д. 10'
+      screen.getByPlaceholderText('123 Madison Ave, Apt 4B'),
+      '742 Evergreen Terrace'
     )
 
-    await user.click(screen.getByRole('button', { name: /подтвердить заказ/i }))
+    await user.click(screen.getByRole('button', { name: /confirm order/i }))
 
     await waitFor(() => {
       expect(mutateMock).toHaveBeenCalledTimes(1)

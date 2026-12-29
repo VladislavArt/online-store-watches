@@ -34,10 +34,10 @@ export function CartItem({ item }: Props) {
             </h3>
 
             <p className="text-sm font-semibold text-surface font-mono whitespace-nowrap">
-              {`${(item.price * item.quantity).toLocaleString('ru-RU', {
+              {`$${(item.price * item.quantity).toLocaleString('en-US', {
                 minimumFractionDigits: 2,
                 maximumFractionDigits: 2
-              })} ₽`}
+              })}`}
             </p>
           </div>
         </div>
@@ -48,7 +48,7 @@ export function CartItem({ item }: Props) {
               type="button"
               onClick={() => decrease(item)}
               className="px-2.5 py-1 text-xs text-secondary/60 hover:text-primary hover:bg-surface active:scale-90 transition-all outline-none cursor-pointer"
-              title="Уменьшить"
+              title="Decrease"
             >
               -
             </button>
@@ -59,7 +59,7 @@ export function CartItem({ item }: Props) {
               type="button"
               onClick={() => increase(item)}
               className="px-2.5 py-1 text-xs text-secondary/60 hover:text-primary hover:bg-surface active:scale-90 transition-all outline-none cursor-pointer"
-              title="Увеличить"
+              title="Increase"
             >
               +
             </button>
@@ -70,7 +70,7 @@ export function CartItem({ item }: Props) {
             onClick={() => deleteItem(item)}
             className="text-xs text-secondary/50 hover:text-red-400 transition-colors py-1 px-2 rounded-md hover:bg-red-500/5 outline-none cursor-pointer"
           >
-            Удалить
+            Remove
           </button>
         </div>
       </div>

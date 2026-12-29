@@ -19,40 +19,38 @@ export function OrderPage() {
           href="/"
           className="text-xs text-secondary hover:text-accent transition-colors"
         >
-          ← Вернуться в каталог
+          ← Back to Catalog
         </Link>
-        <h1 className="text-3xl font-bold text-primary mt-2">
-          Оформление заказа
-        </h1>
+        <h1 className="text-3xl font-bold text-primary mt-2">Checkout</h1>
       </div>
 
       {completedOrderId ? (
         <div className="rounded-xl border border-secondary/30 bg-surface p-10 text-center space-y-4 max-w-xl mx-auto">
           <div className="text-4xl">✅</div>
           <h2 className="text-2xl font-bold text-primary">
-            Заказ #{completedOrderId} успешно оформлен!
+            Order #{completedOrderId} placed successfully!
           </h2>
           <p className="text-sm text-secondary">
-            Спасибо за покупку в WWWATCHER. Менеджер свяжется с вами в ближайшее
-            время для подтверждения доставки.
+            Thank you for shopping with WWWATCHER. Our manager will contact you
+            shortly to confirm delivery details.
           </p>
           <Link
             href="/"
             className="inline-block rounded-lg bg-accent px-6 py-2.5 text-sm font-medium text-surface hover:bg-accent/90 transition-colors mt-2"
           >
-            Вернуться в каталог
+            Back to Catalog
           </Link>
         </div>
       ) : items.length === 0 ? (
         <div className="rounded-xl border border-secondary/30 bg-surface p-10 text-center space-y-4">
           <p className="text-base font-medium text-primary">
-            В корзине пока нет товаров для оформления
+            Your cart is currently empty
           </p>
           <Link
             href="/"
             className="inline-block rounded-lg bg-accent px-6 py-2.5 text-sm font-medium text-surface hover:bg-accent/90 transition-colors"
           >
-            Перейти к выбору часов
+            Browse Watches
           </Link>
         </div>
       ) : (
@@ -63,7 +61,7 @@ export function OrderPage() {
 
           <aside className="lg:col-span-5 rounded-xl border border-secondary/30 bg-surface p-6 space-y-4 sticky top-24">
             <h2 className="text-lg font-semibold text-primary border-b border-secondary/20 pb-3">
-              Ваш заказ ({totalCount} шт.)
+              Your Order ({totalCount})
             </h2>
 
             <ul className="divide-y divide-secondary/20 max-h-80 overflow-y-auto pr-1">
@@ -77,12 +75,19 @@ export function OrderPage() {
                       {item.title}
                     </p>
                     <p className="text-xs text-secondary">
-                      {item.quantity} шт. × {item.price.toLocaleString('ru-RU')}{' '}
-                      ₽
+                      {item.quantity} × $
+                      {item.price.toLocaleString('en-US', {
+                        minimumFractionDigits: 2,
+                        maximumFractionDigits: 2
+                      })}
                     </p>
                   </div>
                   <span className="font-mono font-semibold text-primary whitespace-nowrap">
-                    {(item.price * item.quantity).toLocaleString('ru-RU')} ₽
+                    $
+                    {(item.price * item.quantity).toLocaleString('en-US', {
+                      minimumFractionDigits: 2,
+                      maximumFractionDigits: 2
+                    })}
                   </span>
                 </li>
               ))}
@@ -90,19 +95,19 @@ export function OrderPage() {
 
             <div className="border-t border-secondary/30 pt-4 space-y-2">
               <div className="flex justify-between text-xs text-secondary">
-                <span>Доставка</span>
-                <span className="text-primary font-medium">Бесплатно</span>
+                <span>Shipping</span>
+                <span className="text-primary font-medium">Free</span>
               </div>
               <div className="flex justify-between items-baseline pt-1">
                 <span className="text-base font-semibold text-primary">
-                  Итого к оплате
+                  Total Due
                 </span>
                 <span className="text-xl font-bold font-mono text-primary">
-                  {totalAmount.toLocaleString('ru-RU', {
+                  $
+                  {totalAmount.toLocaleString('en-US', {
                     minimumFractionDigits: 2,
                     maximumFractionDigits: 2
-                  })}{' '}
-                  ₽
+                  })}
                 </span>
               </div>
             </div>

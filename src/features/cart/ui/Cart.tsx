@@ -11,7 +11,7 @@ export function Cart() {
   return (
     <button
       type="button"
-      aria-label="Корзина"
+      aria-label="Cart"
       className="self-center cursor-pointer focus:outline-hidden relative group active:scale-95 transition-transform duration-200"
       onClick={setIsOpen}
     >
